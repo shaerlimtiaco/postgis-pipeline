@@ -39,5 +39,7 @@ def load(wa, engine):
 if __name__ == "__main__":
     password = os.environ.get("PGPASSWORD") or getpass.getpass("PostgreSQL password: ")
     engine = create_engine(f"postgresql://postgres:{password}@localhost:5432/gisdb")
-    load(transform(extract(URL)), engine)
+    wa = transform(extract(URL))
+    load(wa, engine)
+    wa.to_crs(4326).to_file("washington_earthquakes.geojson", driver="GeoJSON")
     print(f"Pipeline finished at {datetime.now():%Y-%m-%d %H:%M}")
