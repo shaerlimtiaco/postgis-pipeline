@@ -6,28 +6,35 @@ A spatial database for the Seattle–Tacoma region, built with **PostgreSQL + Po
 
 ## What this project does
 
-1. **Loads three datasets into PostGIS** from my earlier projects: 14 city boundaries, 5,617 FEMA flood hazard polygons, and 817,524 Microsoft building footprints, each with a spatial (GiST) index.
+1. **Loads three datasets into PostGIS** from my earlier projects: 14 city boundaries, 12,892 FEMA flood hazard polygons (King and Pierce counties) and 817,524 Microsoft building footprints, each with a spatial (GiST) index.
 2. **Answers spatial questions in SQL**, including how many buildings in each city sit in a FEMA flood zone.
 3. **Runs a daily ETL pipeline** (`pipeline.py`): extracts the USGS 30-day earthquake feed, transforms it (filters to Washington, converts time to UTC, separates depth, reprojects), and loads it into PostGIS.
 4. **Publishes the results automatically.** Each morning GitHub Actions starts a temporary PostGIS database, runs the pipeline, and commits a fresh [`washington_earthquakes.geojson`](washington_earthquakes.geojson), which GitHub displays as a map.
 
 ## Key results
 
-### Buildings in FEMA flood zones (King County cities)
+### Buildings in FEMA flood zones (all 14 cities)
 
-| City | 100-year | 500-year | Levee-protected | Total |
-|---|---|---|---|---|
-| Renton | 119 | 1,301 | 1 | 1,421 |
-| Kent | 502 | 36 | 762 | 1,300 |
-| Seattle | 431 | 417 | 0 | 848 |
-| Auburn | 396 | 110 | 0 | 506 |
-| Burien | 67 | 0 | 0 | 67 |
-| Des Moines | 55 | 3 | 0 | 58 |
-| Federal Way | 27 | 0 | 0 | 27 |
-| Tukwila | 22 | 0 | 0 | 22 |
+| City | County | 100-year | 500-year | Levee-protected | Total | % of buildings |
+|---|---|---|---|---|---|---|
+| Fife | Pierce | 86 | 20 | 1,212 | 1,318 | 41.0% |
+| Puyallup | Pierce | 641 | 277 | 3 | 921 | 6.1% |
+| Renton | King | 119 | 1,301 | 1 | 1,421 | 4.9% |
+| Kent | King | 502 | 36 | 762 | 1,300 | 3.9% |
+| Auburn | King | 396 | 110 | 0 | 506 | 2.1% |
+| Lakewood | Pierce | 116 | 103 | 0 | 219 | 1.2% |
+| Des Moines | King | 55 | 3 | 0 | 58 | 0.6% |
+| Seattle | King | 431 | 417 | 0 | 848 | 0.5% |
+| Milton | Pierce | 8 | 7 | 0 | 15 | 0.5% |
+| Tukwila | King | 22 | 0 | 0 | 22 | 0.4% |
+| Burien | King | 67 | 0 | 0 | 67 | 0.4% |
+| Tacoma | Pierce | 245 | 102 | 0 | 347 | 0.4% |
+| Federal Way | King | 27 | 0 | 0 | 27 | 0.1% |
+| SeaTac | King | 0 | 0 | 0 | 0 | 0.0% |
 
-- **Validation:** the SQL results match my earlier Python (GeoPandas) analysis exactly, including 118,009 buildings across the five cities in my [flood risk project](https://github.com/shaerlimtiaco/south-king-flood-risk), and city areas match my [Puget Sound cities project](https://github.com/shaerlimtiaco/puget-sound-cities).
-- **Limitation:** the FEMA data covers King County only, so Pierce County cities (Tacoma, Lakewood, Puyallup, Fife, Milton) show no results. That means missing data, not zero risk.
+- **Fife has the highest exposure in the region:** 41% of its buildings are in flood zones, mostly behind Puyallup River levees. Puyallup has the most buildings in the 100-year floodplain (641).
+- **Validation:** the SQL results match my earlier Python (GeoPandas) analysis exactly, including 118,009 buildings across the five cities in my [flood risk project](https://github.com/shaerlimtiaco/south-king-flood-risk), and city areas match my [Puget Sound cities project](https://github.com/shaerlimtiaco/puget-sound-cities). Adding Pierce County left every King County result unchanged.
+- **Data dates:** FEMA flood maps effective September 2026 (King County) and February 2025 (Pierce County).
 
 ### Earthquakes near the region (30 days ending December 2, 2026)
 
