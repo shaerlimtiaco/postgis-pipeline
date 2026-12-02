@@ -1,9 +1,14 @@
 name,year_100,year_500,levee,total
 Renton,119,1301,1,1421
+Fife,86,20,1212,1318
 Kent,502,36,762,1300
+Puyallup,641,277,3,921
 Seattle,431,417,0,848
 Auburn,396,110,0,506
+Tacoma,245,102,0,347
+Lakewood,116,103,0,219
 Burien,67,0,0,67
 Des Moines,55,3,0,58
 Federal Way,27,0,0,27
 Tukwila,22,0,0,22
+Milton,8,7,0,15
