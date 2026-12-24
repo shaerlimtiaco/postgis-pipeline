@@ -3,6 +3,9 @@
 "name": "washington_earthquakes",
 "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
 "features": [
+{ "type": "Feature", "properties": { "quake_id": "uw714153001", "mag": 1.45, "place": "31 km N of Amboy, Washington", "time": "2026-12-24T15:59:17.090Z", "depth_km": 7.34 }, "geometry": { "type": "Point", "coordinates": [ -122.396666666668224, 46.192833333334107 ] } },
+{ "type": "Feature", "properties": { "quake_id": "uw714152991", "mag": 1.52, "place": "2 km WSW of Packwood, Washington", "time": "2026-12-24T15:06:07.450Z", "depth_km": 7.23 }, "geometry": { "type": "Point", "coordinates": [ -121.701000000001244, 46.600666666667529 ] } },
+{ "type": "Feature", "properties": { "quake_id": "uw714152951", "mag": 1.55, "place": "6 km NNE of Waterville, Washington", "time": "2026-12-24T05:27:08.190Z", "depth_km": 3.65 }, "geometry": { "type": "Point", "coordinates": [ -120.046500000001288, 47.706500000000844 ] } },
 { "type": "Feature", "properties": { "quake_id": "uw714152112", "mag": 2.04, "place": "6 km WNW of Wauna, Washington", "time": "2026-12-23T13:15:07.080Z", "depth_km": 31.82 }, "geometry": { "type": "Point", "coordinates": [ -122.712500000001157, 47.406000000000752 ] } },
 { "type": "Feature", "properties": { "quake_id": "uw714152092", "mag": 0.98, "place": "4 km SW of Packwood, Washington", "time": "2026-12-23T03:00:54.310Z", "depth_km": 7.97 }, "geometry": { "type": "Point", "coordinates": [ -121.714833333334255, 46.582000000000853 ] } },
 { "type": "Feature", "properties": { "quake_id": "uw714152082", "mag": 0.52, "place": "38 km NNE of Amboy, Washington", "time": "2026-12-23T01:57:46.130Z", "depth_km": 6.01 }, "geometry": { "type": "Point", "coordinates": [ -122.188333333334228, 46.204000000000839 ] } },
@@ -141,8 +144,6 @@
 { "type": "Feature", "properties": { "quake_id": "uw714142751", "mag": 0.87, "place": "16 km NNE of Ashford, Washington", "time": "2026-11-26T10:55:58.140Z", "depth_km": 10.5 }, "geometry": { "type": "Point", "coordinates": [ -121.96216666666821, 46.895166666667507 ] } },
 { "type": "Feature", "properties": { "quake_id": "uw714142671", "mag": 1.52, "place": "2 km SSW of Des Moines, Washington", "time": "2026-11-25T22:31:38.200Z", "depth_km": 24.16 }, "geometry": { "type": "Point", "coordinates": [ -122.339333333334167, 47.383833333334074 ] } },
 { "type": "Feature", "properties": { "quake_id": "uw714142481", "mag": 1.3, "place": "12 km WNW of Orcas, Washington", "time": "2026-11-25T02:35:28.580Z", "depth_km": 18.46 }, "geometry": { "type": "Point", "coordinates": [ -123.087333333334058, 48.652166666667391 ] } },
-{ "type": "Feature", "properties": { "quake_id": "uw714142471", "mag": 1.27, "place": "15 km NNE of Selah, Washington", "time": "2026-11-24T23:11:05.790Z", "depth_km": 18.69 }, "geometry": { "type": "Point", "coordinates": [ -120.436166666668328, 46.777333333334163 ] } },
-{ "type": "Feature", "properties": { "quake_id": "uw714142221", "mag": 1.77, "place": "14 km WSW of Snoqualmie Pass, Washington", "time": "2026-11-24T14:44:01.650Z", "depth_km": 10.9 }, "geometry": { "type": "Point", "coordinates": [ -121.561833333334235, 47.328500000000801 ] } },
-{ "type": "Feature", "properties": { "quake_id": "uw714142041", "mag": 1.51, "place": "11 km W of Greenwater, Washington", "time": "2026-11-23T22:30:49.970Z", "depth_km": -0.92 }, "geometry": { "type": "Point", "coordinates": [ -121.802500000001217, 47.161333333334085 ] } }
+{ "type": "Feature", "properties": { "quake_id": "uw714142471", "mag": 1.27, "place": "15 km NNE of Selah, Washington", "time": "2026-11-24T23:11:05.790Z", "depth_km": 18.69 }, "geometry": { "type": "Point", "coordinates": [ -120.436166666668328, 46.777333333334163 ] } }
 ]
 }
